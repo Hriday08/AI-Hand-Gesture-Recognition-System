@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors Classifier</title>
+</head>
+<body>
+    <h1>Rock Paper Scissors Classifier</h1>
+    <div id="webcam-container"></div>
+    <h2 id="prediction">Prediction: ...</h2>
+
+    <!-- Load TensorFlow.js first -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <!-- Then load Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+    <script>
+        const URL = "https://teachablemachine.withgoogle.com/models/K8CFviP1C/";
+        let model, webcam;
+
+        async function init() {
+            try {
+                console.log("Loading model...");
+                model = await tmImage.load(URL + "model.json", URL + "metadata.json");
+                console.log("Model loaded.");
+
+                webcam = new tmImage.Webcam(224, 224, true);
+                await webcam.setup();
+                await webcam.play();
+                document.getElementById("webcam-container").appendChild(webcam.canvas);
+
+                window.requestAnimationFrame(loop);
+            } catch (error) {
+                console.error("Initialization error:", error);
+            }
+        }
+
+        async function loop() {
+            webcam.update();
+            try {
+                const predictions = await model.predict(webcam.canvas);
+                predictions.sort((a, b) => b.probability - a.probability);
+                const bestPrediction = predictions[0];
+                document.getElementById("prediction").innerText =
+                    `Prediction: ${bestPrediction.className} (${(bestPrediction.probability * 100).toFixed(2)}%)`;
+            } catch (err) {
+                console.error("Prediction error:", err);
+            }
+            window.requestAnimationFrame(loop);
+        }
+
+        init();
+    </script>
+</body>
+</html>
