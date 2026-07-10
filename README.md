@@ -15,23 +15,6 @@ An AI-powered hand gesture recognition web application built using **Google Teac
 
 ---
 
-## 🖼️ Demo
-
-> **Live Demo:** *(Add your deployed website link here)*
-
----
-
-## 📸 Screenshots
-
-### Home Page
-
-<img src="screenshots/home.png" width="900"/>
-
-### Live Prediction
-
-<img src="screenshots/prediction.png" width="900"/>
-
----
 
 ## 🧠 How It Works
 
@@ -57,48 +40,6 @@ An AI-powered hand gesture recognition web application built using **Google Teac
 ### Deployment
 - Browser-based Application
 - Webcam API
-
----
-
-## 📂 Project Structure
-
-```text
-Rock-Paper-Scissors-Classifier
-│
-├── model
-│   ├── model.json
-│   ├── metadata.json
-│   └── weights.bin
-│
-├── images
-│
-├── screenshots
-│   ├── UI.png
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-└── .gitignore
-```
-
----
-
-## ⚙️ Installation
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/rock-paper-scissors-classifier.git
-```
-
-Move into the project directory.
-
-```bash
-cd rock-paper-scissors-classifier
-```
-
-Open the project using **Live Server** in VS Code or any local web server.
 
 ---
 
